@@ -1,7 +1,7 @@
 ## Requirements
 
 Shika has the following requirements:
-* PHP >= 8.2
+* PHP >= 8.2 (with `pdo_mysql` or `pdo_sqlite`)
 * PHP compatible web server
 * Database such as MySQL or MariaDB (unless using SQLite)
 
