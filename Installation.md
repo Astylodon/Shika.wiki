@@ -39,6 +39,11 @@ server {
 ### Caddy
 
 ```
+shika.example.com {
+    file_server
+    root * /var/www/shika/public
+    php_fastcgi unix//run/php/php8.2-fpm.sock
+}
 ```
 
 ## Configuring your database
@@ -61,6 +66,12 @@ To use SQLite, edit the `.env` file and set the [DSN](https://www.php.net/manual
 
 ```
 DB_DSN=sqlite:/var/www/shika/data.sqlite
+```
+
+When using SQLite also make sure the database is writable by the www user.
+
+```
+chown www-data:www-data data.sqlite
 ```
 
 ## Creating the data
